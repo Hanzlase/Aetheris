@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# Node
+node_modules/
+.next/
+out/
+
+# Env
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
