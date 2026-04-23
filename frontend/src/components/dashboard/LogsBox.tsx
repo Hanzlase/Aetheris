@@ -9,10 +9,10 @@ type LogsBoxProps = {
 };
 
 const levelStyles: Record<LogLine["level"], string> = {
-  info: "text-sky-600 bg-sky-300/25",
-  ok: "text-reef-600 bg-reef-300/25",
-  warn: "text-sun-600 bg-sun-300/25",
-  err: "text-berry-500 bg-berry-300/25"
+  info: "bg-brand-50 text-brand-800",
+  ok: "bg-accent-50 text-accent-800",
+  warn: "bg-[#FFF6E9] text-[#7A4B12]",
+  err: "bg-danger-50 text-danger-800"
 };
 
 export function LogsBox({ lines }: LogsBoxProps) {
@@ -20,30 +20,34 @@ export function LogsBox({ lines }: LogsBoxProps) {
     <motion.section
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay: 0.08 }}
+      transition={{ duration: 0.35, delay: 0.07 }}
       className="col-span-12 md:col-span-7"
     >
-      <div className="h-full rounded-3xl border border-white/80 bg-white/80 shadow-card backdrop-blur">
-        <div className="border-b border-ink-200/60 px-5 py-4">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-500">Execution Logs</div>
-          <div className="mt-1 text-xs text-ink-600">Structured progress feedback from the generation pipeline.</div>
-          <div className="mt-3 h-px w-full bg-gradient-to-r from-sky-500/60 via-sun-500/60 to-reef-500/60" />
+      <div className="surface-card h-full">
+        <div className="border-b border-black/[0.08] px-5 py-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-400">Logs</p>
+          <p className="mt-1 text-xs text-ink-500">Events from health checks and generation calls.</p>
         </div>
 
-        <div className="h-[390px] overflow-auto p-5 font-mono text-xs">
+        <div className="h-[420px] overflow-auto p-5 font-mono text-xs">
           {lines.length === 0 ? (
-            <div className="rounded-xl border border-ink-200/70 bg-canvas-50 p-4 text-ink-500">No logs yet. Trigger a generation to populate this stream.</div>
+            <div className="rounded-ui bg-surface-2 p-4 text-ink-500 shadow-hairline ring-1 ring-black/[0.06]">
+              No logs yet. Generate once to see output here.
+            </div>
           ) : (
             <div className="space-y-2.5">
-              {lines.map((l, idx) => (
-                <div key={`${l.ts}-${idx}`} className="rounded-xl border border-ink-200/70 bg-canvas-50 px-3 py-2.5">
+              {lines.map((line, idx) => (
+                <div
+                  key={`${line.ts}-${idx}`}
+                  className="rounded-ui bg-surface-2 px-3 py-2.5 shadow-hairline ring-1 ring-black/[0.06]"
+                >
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-ink-500">[{l.ts}]</span>
-                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${levelStyles[l.level]}`}>
-                      {l.level}
+                    <span className="text-ink-400">[{line.ts}]</span>
+                    <span className={`rounded-pill px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${levelStyles[line.level]}`}>
+                      {line.level}
                     </span>
                   </div>
-                  <div className="mt-1 text-ink-700">{l.msg}</div>
+                  <p className="mt-1 text-ink-700">{line.msg}</p>
                 </div>
               ))}
             </div>

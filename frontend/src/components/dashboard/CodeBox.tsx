@@ -7,34 +7,36 @@ type CodeBoxProps = {
   content: string;
 };
 
-function highlightJson(input: string) {
-  return input
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replace(/\b(true|false|null)\b/g, '<span class="text-reef-600">$1</span>')
-    .replace(/"(.*?)"(?=\s*:)/g, '<span class="text-sky-600">"$1"</span>')
-    .replace(/:\s*(".*?")/g, ': <span class="text-ink-700">$1</span>')
-    .replace(/\b(-?\d+(?:\.\d+)?)\b/g, '<span class="text-sun-600">$1</span>');
+function escapeHtml(input: string) {
+  return input.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
-export function CodeBox({ title = "Code Viewer", content }: CodeBoxProps) {
+function highlightJson(input: string) {
+  const safe = escapeHtml(input);
+
+  return safe
+    .replace(/\b(true|false|null)\b/g, '<span class="text-brand-700">$1</span>')
+    .replace(/"(.*?)"(?=\s*:)/g, '<span class="text-ink-700">"$1"</span>')
+    .replace(/:\s*(".*?")/g, ': <span class="text-accent-700">$1</span>')
+    .replace(/\b(-?\d+(?:\.\d+)?)\b/g, '<span class="text-brand-600">$1</span>');
+}
+
+export function CodeBox({ title = "Latest Payload", content }: CodeBoxProps) {
   return (
     <motion.section
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay: 0.11 }}
+      transition={{ duration: 0.35, delay: 0.1 }}
       className="col-span-12"
     >
-      <div className="rounded-3xl border border-white/80 bg-white/80 shadow-card backdrop-blur">
-        <div className="border-b border-ink-200/60 px-5 py-4">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-500">{title}</div>
-          <div className="mt-1 text-xs text-ink-600">Response payload and generated schema preview.</div>
-          <div className="mt-3 h-px w-full bg-gradient-to-r from-sky-500/60 via-sun-500/60 to-reef-500/60" />
+      <div className="surface-card">
+        <div className="border-b border-black/[0.08] px-5 py-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-400">{title}</p>
+          <p className="mt-1 text-xs text-ink-500">Structured JSON payload preview from the latest generation call.</p>
         </div>
 
-        <div className="overflow-auto p-5">
-          <pre className="rounded-2xl border border-ink-200/80 bg-canvas-50 p-4 font-mono text-xs leading-relaxed text-ink-600">
+        <div className="p-5">
+          <pre className="max-h-[420px] overflow-auto rounded-ui bg-surface-2 p-4 font-mono text-xs leading-relaxed text-ink-700 shadow-hairline ring-1 ring-black/[0.06]">
             <code dangerouslySetInnerHTML={{ __html: highlightJson(content) }} />
           </pre>
         </div>
